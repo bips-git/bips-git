@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-label="Words are free. Code should be too.">
+  <style>.w{animation:wave 8s linear infinite} @keyframes wave{to{transform:translateX(-200px)}} @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+  <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+  <clipPath id="fc"><rect width="1200" height="110"/></clipPath></defs>
+  <g clip-path="url(#fc)"><path class="w" d="M0,78 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0 q50,-18 100,0 t100,0" fill="none" stroke="url(#fg)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>
+  <text x="600.0" y="44" text-anchor="middle" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif" font-style="italic" font-size="26" fill="#4a5170">Words are free. <tspan fill="url(#fg)" font-weight="700">Code should be too.</tspan></text>
+</svg>

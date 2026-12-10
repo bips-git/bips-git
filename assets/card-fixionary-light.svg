@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Fixionary: an offline English dictionary for Android. No ads, no tracking, no internet permission. Kotlin, Jetpack Compose, GPL-3.0.">
+  <style>
+  .spot{animation:spot 12s ease-in-out infinite alternate}
+  @keyframes spot{0%{transform:translate(108px,-60px)}100%{transform:translate(612px,90px)}}
+  .float{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+  <defs><clipPath id="clipfix"><rect width="720" height="300" rx="26"/></clipPath>
+    <linearGradient id="basefix" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5effe"/><stop offset="1" stop-color="#dcf0f4"/></linearGradient>
+    <radialGradient id="glowfix" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0891b2" stop-opacity="0.35"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="spotfix" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shfix" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b1f3b" stop-opacity="0.25"/><stop offset="1" stop-color="#1b1f3b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bdfix" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891b2" stop-opacity=".75"/><stop offset=".5" stop-color="#0891b2" stop-opacity=".05"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".5"/></linearGradient>
+    <filter id="liftfix" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1b1f3b" flood-opacity="0.22"/></filter>
+    <filter id="grfix" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 -.25"/></filter></defs>
+  <g clip-path="url(#clipfix)">
+    <rect width="720" height="300" fill="url(#basefix)"/>
+    <circle cx="590" cy="165" r="225" fill="url(#glowfix)"/>
+    <circle class="spot" cx="0" cy="0" r="270" fill="url(#spotfix)"/>
+    <rect width="720" height="300" filter="url(#grfix)" opacity="0.07"/>
+  </g>
+  <rect x=".75" y=".75" width="718.5" height="298.5" rx="25.5" fill="none" stroke="url(#bdfix)" stroke-width="1.5"/>
+  <rect x="40" y="29" width="4" height="17" rx="2" fill="#0891b2"/>
+  <text x="54" y="43" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" letter-spacing="1.5" fill="#0891b2">ANDROID APP  ·  KOTLIN</text>
+  <text x="38" y="92" font-family="Inter, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2" fill="#141833">Fixionary</text>
+  <text x="40" y="128" font-family="Inter, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#4a5170">An offline English dictionary</text><text x="40" y="154" font-family="Inter, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#4a5170">that respects you. No ads, no</text><text x="40" y="180" font-family="Inter, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#4a5170">tracking, no internet permission.</text>
+  <rect x="40" y="204" width="141" height="28" rx="14.0" fill="#141833" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.54"/><text x="52" y="222.7" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#4a5170">Jetpack Compose</text><rect x="191" y="204" width="102" height="28" rx="14.0" fill="#141833" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.54"/><text x="203" y="222.7" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#4a5170">Material 3</text><rect x="303" y="204" width="78" height="28" rx="14.0" fill="#141833" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.54"/><text x="315" y="222.7" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" fill="#4a5170">GPL-3.0</text>
+  <text x="40" y="266" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="600" fill="#0891b2">github.com/bips-git/fixionary  →</text>
+  <ellipse cx="580" cy="264" rx="120" ry="16" fill="url(#shfix)"/><g class="float"><g transform="translate(496,96) rotate(-2) skewX(-8)"><rect width="196" height="128" rx="12" fill="#ffffff" fill-opacity="0.45" stroke="#90cedc" stroke-opacity=".5"/></g><g transform="translate(483,85) rotate(-6) skewX(-8)"><rect width="196" height="128" rx="12" fill="#ffffff" fill-opacity="0.7" stroke="#90cedc" stroke-opacity=".5"/></g><g transform="translate(470,74) rotate(-10) skewX(-8)">
+      <rect width="196" height="128" rx="12" fill="#ffffff" stroke="#90cedc" stroke-opacity=".9" filter="url(#liftfix)"/>
+      <rect x="14" y="14" width="4" height="22" rx="2" fill="#0891b2"/>
+      <text x="26" y="32" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif" font-size="22" font-weight="700" fill="#141833">fix·ion·ar·y</text>
+      <text x="26" y="52" font-family="'JetBrains Mono', 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#0891b2">/ˈfɪkʃənəri/  <tspan font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif" font-style="italic" fill="#4a5170">noun</tspan></text>
+      <text x="26" y="78" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif" font-size="13.5" fill="#4a5170">1. a dictionary that</text>
+      <text x="26" y="96" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif', Georgia, serif" font-size="13.5" fill="#4a5170">fixes what others broke.</text>
+      <line x1="26" y1="110" x2="170" y2="110" stroke="#90cedc" stroke-opacity=".6" stroke-dasharray="3 4"/>
+    </g></g>
+</svg>
