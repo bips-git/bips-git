@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" class="booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bipul · Words are free. Code should be too.</title>
+<meta name="description" content="Bipul: Assistant Professor of English at the Haldia Institute of Technology, Linux tinkerer and free-software believer, from India.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/raleway-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="sysboot" id="boot" aria-hidden="true"><pre class="boot-log" id="bootlog"></pre><p class="boot-skip">press any key to skip</p></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Sections">
+  <ul>
+    <li><a href="#glance">At a glance</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#terminal">Terminal</a></li>
+    <li><a href="#curious">Curious about</a></li>
+    <li><a href="#stand">I stand for</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#setup">My setup</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas class="ink-cv" id="ink" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="hello">Hello, I'm</p>
+    <h1 data-text="Bipul">Bipul</h1>
+    <p class="tagline">Asst. Professor of English, Linux tinkerer and free‑software believer.</p>
+    <p class="echo"><span class="dim">$</span> echo <span class="str" data-type="&quot;Words are free. Code should be too.&quot;"></span><i class="caret"></i></p>
+    <a class="scroll-cue" href="#glance" aria-label="Scroll to the next section"><span></span></a>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="wave w1" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0,150 C180,110 320,200 520,160 C720,120 860,60 1060,110 C1260,160 1360,130 1440,120 L1440,260 L0,260 Z"/></svg>
+    <svg class="wave w2" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0,180 C200,140 360,220 560,190 C760,160 900,120 1100,150 C1300,180 1380,170 1440,160 L1440,260 L0,260 Z"/></svg>
+    <svg class="wave w3" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0,200 C160,180 340,240 540,215 C740,190 920,160 1120,185 C1300,208 1390,200 1440,195 L1440,260 L0,260 Z"/></svg>
+    <svg class="wave w4" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0,225 C220,205 400,250 620,235 C840,220 1000,200 1200,218 C1340,230 1400,228 1440,225 L1440,260 L0,260 Z"/></svg>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="glance" class="reveal">
+    <h2 class="section-title">At a glance</h2>
+    <div class="glance-grid">
+      <div class="glass stat"><span class="stat-icon i-cyan">◆</span><b class="num" data-to="3">3</b><span class="stat-label">Projects published</span><small>all open source</small></div>
+      <div class="glass stat"><span class="stat-icon i-violet">✦</span><b class="num" data-to="4">4</b><span class="stat-label">Deep dives</span><small>AOSP · ROMs · OpenBSD · kernel</small></div>
+      <div class="glass stat"><span class="stat-icon i-blue">●</span><b class="num" data-to="100" data-suffix="%">100%</b><span class="stat-label">Free software</span><small>code anyone can read</small></div>
+      <div class="glass stat"><span class="stat-icon i-green">◯</span><b class="num" data-to="0">0</b><span class="stat-label">Trackers on this page</span><small>no cookies, no analytics</small></div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2 class="section-title">Projects</h2>
+    <article class="glass now-card tilt" data-max="2">
+      <div class="now-text">
+        <p class="now-head"><span class="live-dot" aria-hidden="true"></span><span class="kicker">Now building · OpenBSD · C</span></p>
+        <h3>A Wi-Fi driver for my own laptop</h3>
+        <p class="desc">OpenBSD can't use my laptop's MediaTek MT7920 Wi-Fi chip yet, so I'm writing the driver for it, with Claude as my pair-programmer, tested inside a virtual machine.</p>
+        <div class="tags"><span>OpenBSD</span><span>C</span><span>Kernel driver</span><span>Built with Claude</span></div>
+      </div>
+      <ol class="steps" aria-label="Progress so far">
+        <li class="done"><i aria-hidden="true"></i><span>Chip detected</span></li>
+        <li class="done"><i aria-hidden="true"></i><span>Firmware runs</span></li>
+        <li class="done"><i aria-hidden="true"></i><span>Finds networks</span></li>
+        <li class="done"><i aria-hidden="true"></i><span>Connects with WPA2</span></li>
+        <li class="done"><i aria-hidden="true"></i><span>Wi-Fi 5 speeds</span></li>
+        <li class="now"><i aria-hidden="true"></i><span>Long-run stability tests</span><em>in progress</em></li>
+      </ol>
+    </article>
+    <div class="cards">
+      <article class="glass card tilt" data-max="5">
+        <div class="card-art"><img src="art/fixionary-dark.svg" alt=""></div>
+        <span class="kicker">Android app · Kotlin</span>
+        <h3>Fixionary</h3>
+        <p class="desc">An offline English dictionary that respects you. No ads, no tracking, no internet permission.</p>
+        <div class="stats"><span class="pill hero-pill">★ Flagship</span><span class="pill">Works fully offline</span></div>
+        <div class="tags"><span>Jetpack Compose</span><span>Material 3</span><span>GPL-3.0</span></div>
+        <div class="buttons"><a class="btn icon-btn gh" href="https://github.com/bips-git/fixionary" aria-label="Fixionary source code on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="ext">↗</span></a></div>
+      </article>
+      <article class="glass card tilt" data-max="5">
+        <div class="card-art"><img src="art/investment-dark.svg" alt=""></div>
+        <span class="kicker">Free course · Investing</span>
+        <h3>Zero to Hero</h3>
+        <p class="desc">SIPs and mutual funds, explained in plain English by someone who teaches English. For education only.</p>
+        <div class="stats"><span class="pill">Free to read</span><span class="pill">Plain English</span></div>
+        <div class="tags"><span>Course</span><span>Personal finance</span><span>India</span></div>
+        <div class="buttons"><a class="btn" href="https://bips-git.codeberg.page/investment/" target="_blank" rel="noopener noreferrer">Read online<span class="ext">↗</span></a></div>
+      </article>
+      <article class="glass card tilt" data-max="5">
+        <div class="card-art"><img src="art/awsmgr-tui-dark.svg" alt=""></div>
+        <span class="kicker">Terminal app · Python</span>
+        <h3>awsmgr-tui</h3>
+        <p class="desc">A keyboard-driven terminal UI for AWS EC2: instances, volumes, snapshots and AMIs, without the web console.</p>
+        <div class="stats"><span class="pill">Keyboard first</span><span class="pill">Built openly with AI</span></div>
+        <div class="tags"><span>Python</span><span>TUI</span><span>AWS</span></div>
+        <div class="buttons"><a class="btn icon-btn cb" href="https://codeberg.org/bips-git/awsmgr-tui" aria-label="awsmgr-tui source code on Codeberg" title="Codeberg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".45" d="M12 2.2 1.2 21.8h21.6L12 2.2Z"/><path fill="currentColor" d="M12 8.6 15.9 21.8H7.4L12 8.6Z"/></svg><span class="ext">↗</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="terminal" class="reveal">
+    <h2 class="section-title">The terminal knows me</h2>
+    <div class="glass shell tilt" data-max="2">
+      <div class="term-bar"><i class="tl r"></i><i class="tl y"></i><i class="tl g"></i><span class="term-title">bipul@ideapad — zsh</span></div>
+      <div class="sh-body" id="shBody">
+        <div class="sh-out" id="shOut" aria-live="polite"></div>
+        <label class="sh-line ln" id="shLine" hidden><span class="seg u">bipul</span><span class="seg h" id="shCwd">~</span><input id="shIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Type a command, for example help"></label>
+      </div>
+      <div class="sh-chips" aria-label="Try a command">
+        <button type="button" data-cmd="fastfetch" disabled>fastfetch</button>
+        <button type="button" data-cmd="ls" disabled>ls</button>
+        <button type="button" data-cmd="pwd" disabled>pwd</button>
+        <button type="button" data-cmd="lsblk" disabled>lsblk</button>
+        <button type="button" data-cmd="cat now.txt" disabled>cat now.txt</button>
+        <button type="button" data-cmd="clear" disabled>clear</button>
+        <button type="button" data-cmd="help" disabled>help</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="curious" class="reveal">
+    <h2 class="section-title">Curious about</h2>
+    <div class="curious">
+      <div class="flip-switch" role="group" aria-label="Choose a side">
+        <span class="fs-thumb" aria-hidden="true"></span>
+        <button type="button" class="fs-btn" data-side="words" aria-pressed="true"><span class="fs-ico" aria-hidden="true">Aa</span>Words</button>
+        <button type="button" class="fs-btn" data-side="machines" aria-pressed="false"><span class="fs-ico" aria-hidden="true">&lt;/&gt;</span>Machines</button>
+      </div>
+
+      <div class="flip" data-side="words">
+        <div class="flip-inner">
+          <div class="glass face face-words" id="face-words">
+            <span class="face-mark" aria-hidden="true">Aa</span>
+            <h3 class="face-label">The English side <span>language &amp; letters</span></h3>
+            <ul class="terms one-line">
+              <li><button type="button" class="term" data-kind="noun" data-def="The rules that let a few thousand words make endless sentences.">Grammar</button></li>
+              <li><button type="button" class="term" data-kind="noun" data-def="The life story of a word: where it was born and how it travelled. From Greek etymon, “true sense”.">Etymology</button></li>
+              <li><button type="button" class="term" data-kind="noun" data-def="The oldest open-source project there is: everyone who speaks it, shapes it.">Language</button></li>
+              <li><button type="button" class="term" data-kind="noun" data-def="The science of language: its sounds, structure, meaning and change.">Linguistics</button></li>
+              <li><button type="button" class="term" data-kind="noun" data-def="Stories and poems that anyone can read, quote, teach and retell.">Literature</button></li>
+              <li><button type="button" class="term" data-kind="field" data-def="How everyday culture, media and power shape the way we live and think.">Cultural Studies</button></li>
+              <li><button type="button" class="term" data-kind="acronym" data-full="[D]igital [H]umanities" data-def="Studying literature, language and history with computers, and asking what technology does to culture.">D.H.</button></li>
+            </ul>
+          </div>
+
+          <div class="glass face face-machines" id="face-machines">
+            <span class="face-mark" aria-hidden="true">&lt;/&gt;</span>
+            <h3 class="face-label">The computer side <span>skills &amp; deep dives</span></h3>
+            <div class="rows">
+              <div class="row"><span class="row-label">Phones</span><ul class="terms">
+                <li><button type="button" class="term c" data-kind="acronym" data-full="[A]ndroid [O]pen [S]ource [P]roject" data-def="The open-source heart of Android that anyone can download, build and change.">AOSP</button></li>
+                <li><button type="button" class="term v" data-kind="acronym" data-full="ROM: [R]ead-[O]nly [M]emory" data-def="A replacement Android system you install yourself, often more private and supported for longer.">Custom ROMs</button></li>
+                <li><button type="button" class="term b" data-kind="noun" data-def="The tiny program that starts a device and decides which system it is allowed to load.">Bootloaders</button></li>
+                <li><button type="button" class="term g" data-kind="Android system" data-def="A privacy-focused Android, built on AOSP, that works without Google by default.">CalyxOS</button></li>
+              </ul></div>
+              <div class="row"><span class="row-label">Systems</span><ul class="terms">
+                <li><button type="button" class="term b" data-kind="kernel" data-def="The core of Linux: the code that talks to the hardware for every other program.">The Linux kernel</button></li>
+                <li><button type="button" class="term v" data-kind="operating system" data-def="A free Unix-like system known for security, simplicity and clearly written code.">OpenBSD</button></li>
+                <li><button type="button" class="term g" data-kind="operating system" data-def="Security by isolation: every task runs in its own separate virtual machine.">Qubes OS</button></li>
+                <li><button type="button" class="term c" data-kind="Linux distribution" data-def="Arch Linux tuned for speed, with optimised packages and kernels. My daily driver.">CachyOS</button></li>
+                <li><button type="button" class="term v" data-kind="Wayland compositor" data-def="A tiling window manager: windows arrange themselves, with smooth animations.">Hyprland</button></li>
+                <li><button type="button" class="term b" data-kind="desktop shell" data-def="A desktop shell built on Quickshell: the bar, launcher and notifications on my screen.">Noctalia</button></li>
+              </ul></div>
+              <div class="row"><span class="row-label">Freedom</span><ul class="terms">
+                <li><button type="button" class="term c" data-kind="acronym" data-full="[F]ree and [O]pen [S]ource [S]oftware" data-def="Software you are free to use, study, change and share.">FOSS</button></li>
+                <li><button type="button" class="term v" data-kind="tool" data-def="Version control: a time machine for code, written by Linus Torvalds in 2005.">Git</button></li>
+                <li><button type="button" class="term g" data-kind="right" data-def="The right to decide who sees your data, and to say no.">Digital privacy</button></li>
+              </ul></div>
+              <div class="row"><span class="row-label">Boards</span><ul class="terms">
+                <li><button type="button" class="term c" data-kind="microcontroller" data-def="A tiny, cheap chip with Wi-Fi and Bluetooth built in, made by Espressif.">ESP32</button></li>
+                <li><button type="button" class="term v" data-kind="single-board computer" data-def="A credit-card-sized computer, made in the UK for learning and tinkering.">Raspberry Pi</button></li>
+                <li><button type="button" class="term b" data-kind="single-board server" data-def="A small x86 board for home labs and self-hosting.">ZimaBoard</button></li>
+              </ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass lexicon" aria-live="polite">
+        <p class="lx-kicker">Look it up</p>
+        <p class="lx-entry"><b class="lx-word">curious</b> <span class="lx-kind">adjective · /ˈkjʊə.ri.əs/</span></p>
+        <p class="lx-full" hidden></p>
+        <p class="lx-def">Eager to know how things work. Hover or tap any word above to look it up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stand" class="reveal">
+    <h2 class="section-title">I stand for</h2>
+    <div class="stand-grid">
+      <article class="glass stand tilt" data-max="5">
+        <span class="stand-icon i-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Digital privacy</h3>
+        <p>Privacy is a right, not a setting buried in a menu. That's why this site has no trackers, no cookies and makes no outside requests.</p>
+      </article>
+      <article class="glass stand tilt" data-max="5">
+        <span class="stand-icon i-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <h3>Free &amp; open software</h3>
+        <p>Code you can read, change and share, just like a library book. Everything I publish is open for anyone to question and improve.</p>
+      </article>
+      <article class="glass stand tilt" data-max="5">
+        <span class="stand-icon i-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 15l-2 2a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0"/><path d="M15 9l2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0"/><path d="M8 8l-2-2M16 16l2 2"/></svg></span>
+        <h3>Life beyond GAFAM</h3>
+        <p>I support the anti-GAFAM movement: fewer services from five giant companies, more from open, community-run alternatives. That's why my code also lives on Codeberg.</p>
+        <ul class="acro" aria-label="GAFAM stands for">
+          <li><button type="button" data-gafam="0"><b>G</b>oogle</button></li><li><button type="button" data-gafam="1"><b>A</b>pple</button></li><li><button type="button" data-gafam="2"><b>F</b>acebook <small>(Meta)</small></button></li><li><button type="button" data-gafam="3"><b>A</b>mazon</button></li><li><button type="button" data-gafam="4"><b>M</b>icrosoft</button></li>
+        </ul>
+        <button type="button" class="btn gf-open" data-gafam=""><span class="mini-pie" aria-hidden="true"></span>What do they collect?</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <h2 class="section-title">Journey</h2>
+    <div class="timeline">
+      <div class="t-line" aria-hidden="true"><div class="t-fill"></div></div>
+      <div class="t-cursor" aria-hidden="true"><span class="t-cursor-n">01</span><span class="t-cursor-l">By day</span></div>
+      <ol class="t-list">
+      <li class="t-item" data-label="By day" data-n="01">
+        <span class="t-marker" aria-hidden="true"></span>
+        <div class="glass t-card"><span class="t-step">01 · By day</span><h3>Teaching English</h3><p>Grammar, meaning and the stories behind words, as an Assistant Professor at the Haldia Institute of Technology.</p></div>
+      </li>
+      <li class="t-item" data-label="By night" data-n="02">
+        <span class="t-marker" aria-hidden="true"></span>
+        <div class="glass t-card"><span class="t-step">02 · By night</span><h3>Falling for Linux</h3><p>No computer-science degree, just curiosity. Now on CachyOS and Hyprland, hardened by hand and broken on purpose.</p></div>
+      </li>
+      <li class="t-item" data-label="Building" data-n="03">
+        <span class="t-marker" aria-hidden="true"></span>
+        <div class="glass t-card"><span class="t-step">03 · Building</span><h3>Building in public</h3><p>Fixionary, Zero to Hero and awsmgr-tui: made with AI as an openly credited collaborator, and published for anyone to read.</p></div>
+      </li>
+      <li class="t-item now" data-label="Next" data-n="04">
+        <span class="t-marker" aria-hidden="true"></span>
+        <div class="glass t-card"><span class="t-step">04 · Next</span><h3>Going deeper</h3><p>How a phone boots, how a kernel talks to hardware, and what makes a system truly yours: AOSP, custom ROMs, OpenBSD.</p></div>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="setup" class="reveal">
+    <h2 class="section-title">My setup</h2>
+    <div class="setup">
+      <div class="lap-stage" aria-hidden="true">
+        <div class="lap-float">
+          <div class="laptop">
+            <div class="lap-hinge">
+              <div class="lid">
+                <div class="lid-back"><span>B.</span></div>
+                <div class="screen">
+                  <div class="scr-boot"><b>B.</b><i></i></div>
+                  <div class="scr-desk">
+                    <div class="scr-bar"><span class="ws"><i class="on"></i><i></i><i></i><i></i></span><span class="clock">--:--</span></div>
+                    <div class="scr-tiles">
+                      <div class="tile t-term"><p><em>~</em> fastfetch</p><p class="ff"><b>bipul</b>@<b>ideapad</b></p><p class="ff">OS <span>CachyOS</span></p><p class="ff">WM <span>Hyprland</span></p><p class="ff">CPU <span>Ryzen 5 7520U</span></p><p><em>~</em> <i class="scr-cur"></i></p></div>
+                      <div class="tile t-name"><b>Bipul.</b><small>words are free</small></div>
+                      <div class="tile t-code"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                  <div class="scr-glare"></div>
+                </div>
+              </div>
+              <div class="deck">
+                <div class="keys"></div>
+                <div class="pad"></div>
+                <div class="deck-lip"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lap-shadow"></div>
+        </div>
+      </div>
+      <div class="glass specs">
+        <p class="specs-head"><span class="led"></span>Lenovo IdeaPad Slim 3 <em>· 15AMN8</em></p>
+        <dl>
+          <div><dt><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>Processor</dt><dd>AMD Ryzen 5 7520U<small>4 cores · 8 threads · up to 4.3 GHz</small></dd></div>
+          <div><dt><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Graphics</dt><dd>AMD Radeon 610M<small>integrated, RDNA 2</small></dd></div>
+          <div><dt><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v10M10 7v10M14 7v10M18 7v10"/></svg>Memory</dt><dd>16 GB LPDDR5</dd></div>
+          <div><dt><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h8"/></svg>Storage</dt><dd>512 GB Samsung NVMe SSD</dd></div>
+          <div><dt><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Display</dt><dd>15.6″ Full HD · 60 Hz</dd></div>
+          <div><dt><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg>System</dt><dd>CachyOS · Hyprland<small>with a hand-built Quickshell desktop</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2 class="section-title">About</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>I'm <strong>Bipul</strong>, an <strong>Assistant Professor of English</strong> in India. I teach how language works, and in my own time I take machines apart to see how <em>they</em> work.</p>
+        <p>I'm not a programmer by training, so I build <strong>with AI as a collaborator, and I say so openly</strong>. I decide what's worth making, shape how it should feel, test it, and publish the code so anyone can read it, question it and improve it.</p>
+        <p class="quote">Literature lives because anyone can read it, quote it, teach it and retell it. Software deserves the same freedom. <em>A program you can't read is a book you're not allowed to open.</em></p>
+      </div>
+      <div class="glass about-card tilt" data-max="6">
+        <a class="emblem" href="https://hithaldia.ac.in" title="hithaldia.ac.in" target="_blank" rel="noopener noreferrer"><img src="art/hit-emblem.webp" alt="Haldia Institute of Technology website" width="72" height="72"><span class="emblem-go" aria-hidden="true">↗</span></a>
+        <h3>Haldia Institute of Technology</h3>
+        <p class="where">Where I teach</p>
+        <dl>
+          <div><dt>Role</dt><dd>Assistant Professor of English</dd></div>
+          <div><dt>Based in</dt><dd>India</dd></div>
+          <div><dt>Daily driver</dt><dd>CachyOS · Hyprland</dd></div>
+          <div><dt>Code</dt><dd class="code-links"><a class="icon-btn gh" href="https://github.com/bips-git" aria-label="My GitHub profile" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="icon-btn cb" href="https://codeberg.org/bips-git" aria-label="My Codeberg profile" title="Codeberg" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".45" d="M12 2.2 1.2 21.8h21.6L12 2.2Z"/><path fill="currentColor" d="M12 8.6 15.9 21.8H7.4L12 8.6Z"/></svg></a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button type="button" class="gafam-fab" data-gafam="" aria-haspopup="dialog" aria-label="What is GAFAM? Open the interactive wheel">
+  <span class="fab-pie" aria-hidden="true"><b>?</b></span><span class="fab-text" aria-hidden="true">GAFAM?</span>
+</button>
+
+<dialog class="gafam" id="gafam" aria-labelledby="gf-title">
+  <div class="gf-shell">
+    <button type="button" class="gf-close" aria-label="Close">✕</button>
+    <div class="gf-wheel">
+      <div class="gf-dial">
+        <svg class="gf-ring" viewBox="0 0 240 240" aria-hidden="true"></svg>
+      </div>
+      <div class="gf-center" aria-hidden="true"><b class="gf-c-big">GAFAM</b><small class="gf-c-small">tap a slice</small></div>
+    </div>
+    <div class="gf-panel">
+      <div class="gf-intro">
+        <p class="kicker">Five companies · one acronym</p>
+        <h2 id="gf-title">What is <span class="gf-acr">GAFAM</span>?</h2>
+        <ol class="gf-names"></ol>
+        <p class="gf-hint">Tap a company to see where its data about you comes from.</p>
+      </div>
+      <div class="gf-detail" hidden aria-live="polite"></div>
+      <p class="gf-foot">Summarised from each company's own privacy policy. What's actually collected depends on your settings and country.</p>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <p class="motto">Words are free. <span>Code should be too.</span></p>
+  <p>No trackers, no cookies, no external requests. Plain HTML, CSS and a little JavaScript. Fonts: Poppins and Raleway (SIL Open Font License).</p>
+</footer>
+</body>
+</html>

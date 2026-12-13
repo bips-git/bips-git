@@ -5,7 +5,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://bips-git.github.io/"><b>✦ Step into the interactive 3D version →</b></a>
+  <a href="https://bipul.org"><b>✦ Visit bipul.org, the interactive version →</b></a>
 </p>
 
 ### ✦ Hello, I'm Bipul
@@ -23,9 +23,15 @@ The rest of the time, I take machines apart to see how *they* work. I don't come
 
 <br>
 
-<img alt="Terminal. whoami: Bipul, teaches English by day, takes machines apart by night. Exploring AOSP, custom ROMs, OpenBSD and the Linux kernel. Running CachyOS with Hyprland. Motto: Software, like language, belongs to everyone who uses it." src="assets/terminal.svg" width="100%">
+<img alt="Terminal running fastfetch: the Arch Linux logo next to bipul@ideapad, Arch Linux (CachyOS) with Hyprland and Quickshell, Ryzen 5 7520U, day job Assistant Professor of English, night job an OpenBSD Wi-Fi driver, zero trackers. whoami: Bipul, teaches English by day, takes machines apart by night. Motto: Software, like language, belongs to everyone who uses it." src="assets/terminal.svg" width="100%">
 
 <br>
+
+### ✦ Now building
+
+**A Wi-Fi driver for my own laptop.** OpenBSD can't use my laptop's MediaTek MT7920 Wi-Fi chip yet, so I'm writing the driver for it, with Claude as my pair-programmer, tested inside a virtual machine.
+
+`✓ chip detected` &nbsp; `✓ firmware runs` &nbsp; `✓ finds networks` &nbsp; `✓ connects with WPA2` &nbsp; `✓ Wi-Fi 5 speeds` &nbsp; `◌ long-run stability tests`
 
 ### ✦ Things I've made
 
@@ -74,3 +80,5 @@ That's why everything here is public, readable, and open to anyone who wants to 
   <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
   <img alt="Words are free. Code should be too." src="assets/footer-dark.svg" width="100%">
 </picture>
+
+<sub>The source of <a href="https://bipul.org">bipul.org</a> lives in <a href="site/"><code>site/</code></a>: plain HTML, CSS and JavaScript, no frameworks, no trackers.</sub>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="290" viewBox="430 10 290 290" aria-hidden="true"><style>.float{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-7px)}} @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="290" viewBox="430 10 290 290" aria-hidden="true"><defs>
     <linearGradient id="basefix" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5effe"/><stop offset="1" stop-color="#dcf0f4"/></linearGradient>
     <radialGradient id="glowfix" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0891b2" stop-opacity="0.35"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
     <radialGradient id="spotfix" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>

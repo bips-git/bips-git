@@ -2,6 +2,7 @@
 """Generates the profile's SVG artwork (dark + light). Run: python3 assets/make.py
 Plain SVG + CSS/SMIL animation, system fonts only, no external services.
 Also writes assets/art/*.svg (illustrations alone), reused as depth layers by the 3D site."""
+import re
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
@@ -168,74 +169,107 @@ def banner(name, t):
 
 # ---------------------------------------------------------------- terminal (dark in both themes)
 def terminal():
+    """fastfetch with the Arch logo, then whoami and the motto, like the terminal on bipul.org."""
     t = THEMES["dark"]
-    W, H = 1200, 440
+    W, H = 1200, 700
+    ARCH = [
+        "                  -`", "                 .o+`", "                `ooo/", "               `+oooo:",
+        "              `+oooooo:", "              -+oooooo+:", "            `/:-:++oooo+:", "           `/++++/+++++++:",
+        "          `/++++++++++++++:", "         `/+++ooooooooooooo/`", "        ./ooosssso++osssssso+`",
+        "       .oossssso-````/ossssss+`", "      -osssssso.      :ssssssso.", "     :osssssss/        osssso+++.",
+        "    /ossssssss/        +ssssooo/-", "  `/ossssso+/:-        -:/+osssso+-", " `+sso+:-`                 `.-/+oso:",
+        "`++:.                           `-/+/", ".`                                 `/",
+    ]
+    stops = [(0, "#a5e8ff"), (.45, "#03b1fc"), (.75, "#1793d1"), (1, "#007aff")]   # Arch blue, light at the peak
+
+    def ramp(x):
+        for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+            if x <= p1:
+                return mix(c0, c1, (x - p0) / (p1 - p0))
+        return stops[-1][1]
 
     def seg(x, y, label, fill, ink):
         w = len(label) * 10.2 + 22
         return (f'<rect x="{x}" y="{y-17}" width="{w:.0f}" height="25" rx="12.5" fill="{fill}"/>'
                 f'<text x="{x+11}" y="{y+1}" font-family="{MONO}" font-size="15" font-weight="700" fill="{ink}">{esc(label)}</text>', w)
 
-    def show(b):
-        return f'<animate attributeName="opacity" from="0" to="1" begin="{b:.2f}s" dur=".35s" fill="freeze"/>'
+    def show(b, d=".35"):
+        return f'<animate attributeName="opacity" from="0" to="1" begin="{b:.2f}s" dur="{d}s" fill="freeze"/>'
 
-    blocks = [("whoami", "who"), ("cat ~/now.txt", "now"), ("uname -a", "uname"), ("cat ~/.motto", "motto")]
-    body, y, delay = [], 122, 0.5
-    for i, (cmd, kind) in enumerate(blocks):
+    body, n = [], [0]
+
+    def prompt(y, cmd, delay):
         s1, w1 = seg(56, y, "bipul", t["a"], "#0b0d1f")
         s2, w2 = seg(56 + w1 + 6, y, "~", "#1e2550", t["b"])
         cx0 = 56 + w1 + w2 + 22
-        cw = int((len(cmd) + 1) * 11.6)
+        i = n[0]; n[0] += 1
         body.append(f'''
-    <g opacity="0">{s1}{s2}<animate attributeName="opacity" to="1" begin="{delay:.2f}s" dur=".25s" fill="freeze"/></g>
+    <g opacity="0">{s1}{s2}{show(delay, ".25")}</g>''')
+        if cmd:
+            cw = int((len(cmd) + 1) * 11.6)
+            body.append(f'''
     <clipPath id="c{i}"><rect x="{cx0-2:.0f}" y="{y-20}" width="0" height="28"><animate attributeName="width" from="0" to="{cw}" begin="{delay+0.2:.2f}s" dur="{len(cmd)*0.055:.2f}s" fill="freeze"/></rect></clipPath>
     <text clip-path="url(#c{i})" x="{cx0:.0f}" y="{y+1}" font-family="{MONO}" font-size="19" font-weight="600" fill="{t['ink']}">{esc(cmd)}</text>''')
-        delay += 0.2 + len(cmd) * 0.055 + 0.25
-        oy = y + 34
-        if kind == "who":
-            out = (f'<text xml:space="preserve" opacity="0" x="60" y="{oy}" font-family="{MONO}" font-size="17">'
-                   f'<tspan fill="{t["ink"]}" font-weight="700">Bipul</tspan><tspan fill="{t["faint"]}">  ·  </tspan>'
-                   f'<tspan fill="{t["sub"]}">teaches English by day, takes machines apart by night</tspan>{show(delay)}</text>')
-        elif kind == "now":
-            x, parts = 60, [f'<text opacity="0" x="60" y="{oy}" font-family="{MONO}" font-size="17" fill="{t["sub"]}">exploring{show(delay)}</text>']
-            x += 112
-            for j, (lab, col) in enumerate([("AOSP", t["a"]), ("Custom ROMs", t["b"]), ("OpenBSD", t["c"]), ("the Linux kernel", t["d"])]):
-                s, w = chip(x, oy - 20, lab, t, accent=col, size=14, pad=12, h=28, fill=col, fill_a=0.10, color=t["ink"])
-                parts.append(f'<g opacity="0">{s}{show(delay + 0.12 * j)}</g>')
-                x += w + 10
-            out = "".join(parts)
-        elif kind == "uname":
-            out = (f'<text xml:space="preserve" opacity="0" x="60" y="{oy}" font-family="{MONO}" font-size="17">'
-                   f'<tspan fill="{t["d"]}">●</tspan><tspan fill="{t["ink"]}"> CachyOS</tspan><tspan fill="{t["faint"]}">  ·  </tspan>'
-                   f'<tspan fill="{t["b"]}">●</tspan><tspan fill="{t["ink"]}"> Hyprland</tspan><tspan fill="{t["faint"]}">  ·  </tspan>'
-                   f'<tspan fill="{t["sub"]}">hardened by hand, broken on purpose, fixed with patience</tspan>{show(delay)}</text>')
+        return cx0, delay + 0.2 + len(cmd) * 0.055 + 0.25
+
+    # 1 · fastfetch
+    _, d = prompt(118, "fastfetch", 0.5)
+    ly, lh = 158, 17.2
+    for i, line in enumerate(ARCH):
+        body.append(f'\n    <text xml:space="preserve" opacity="0" x="64" y="{ly + i*lh:.1f}" font-family="{MONO}" font-size="14.4" fill="{ramp(i/(len(ARCH)-1))}" filter="url(#lg)">{esc(line)}{show(d + i*0.03, ".3")}</text>')
+    ix, iy, row = 470, 160, 0
+    info = [("title",), ("sep",),
+            ("OS", "Arch Linux · CachyOS x86_64"), ("Kernel", "Linux 7.3.8-cachyos"), ("Shell", "zsh 5.9"), ("WM", "Hyprland + Quickshell"),
+            ("sep",), ("CPU", "AMD Ryzen 5 7520U (8)"), ("GPU", "AMD Radeon 610M"), ("Editor", "Neovim"),
+            ("sep",), ("Day job", "Asst. Professor of English"), ("Night job", "OpenBSD Wi-Fi driver (MT7920)"), ("Trackers", "0")]
+    y = iy
+    for item in info:
+        b = d + 0.3 + row * 0.07; row += 1
+        if item[0] == "title":
+            body.append(f'\n    <text opacity="0" x="{ix}" y="{y}" font-family="{MONO}" font-size="19" font-weight="700"><tspan fill="{t["b"]}">bipul</tspan><tspan fill="{t["sub"]}">@</tspan><tspan fill="{t["a"]}">ideapad</tspan>{show(b)}</text>')
+            y += 20
+        elif item[0] == "sep":
+            body.append(f'\n    <line opacity="0" x1="{ix}" y1="{y-6}" x2="{W-64}" y2="{y-6}" stroke="#ffffff" stroke-opacity=".22" stroke-dasharray="7 4">{show(b)}</line>')
+            y += 14
         else:
-            out = (f'<text opacity="0" x="60" y="{oy+4}" font-family="{SERIF}" font-style="italic" font-size="24" fill="url(#inkT)">'
-                   f'“Software, like language, belongs to everyone who uses it.”{show(delay)}</text>')
-        body.append("\n    " + out)
-        delay += 0.6
-        y += 70
-    s1, w1 = seg(56, y, "bipul", t["a"], "#0b0d1f")
-    s2, w2 = seg(56 + w1 + 6, y, "~", "#1e2550", t["b"])
-    cur_x = 56 + w1 + w2 + 22
+            k, v = item
+            body.append(f'\n    <text xml:space="preserve" opacity="0" x="{ix}" y="{y}" font-family="{MONO}" font-size="16.5"><tspan fill="#7dd3fc">{esc(k)}</tspan><tspan x="{ix+118}" fill="#ffffff" fill-opacity=".25">│ </tspan><tspan fill="{t["ink"]}">{esc(v)}</tspan>{show(b)}</text>')
+            y += 25
+    blocks = "".join(f'<rect x="{ix + i*30}" y="{y+2}" width="30" height="18" fill="{c}"/>' for i, c in
+                     enumerate(["#1e2233", "#fb7185", t["d"], "#fbbf24", "#007aff", t["a"], t["b"], "#ffffff"]))
+    body.append(f'\n    <g opacity="0">{blocks}{show(d + 0.3 + row*0.07)}</g>')
+    d += 1.9
+
+    # 2 · whoami
+    y = 530
+    _, d = prompt(y, "whoami", d)
     body.append(f'''
-    <g opacity="0">{s1}{s2}<animate attributeName="opacity" to="1" begin="{delay:.2f}s" dur=".25s" fill="freeze"/></g>
-    <rect x="{cur_x:.0f}" y="{y-16}" width="11" height="22" rx="2" fill="{t['d']}" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.01;.5;.51" begin="{delay:.2f}s" dur="1.1s" repeatCount="indefinite"/></rect>''')
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal. whoami: Bipul, teaches English by day, takes machines apart by night. Exploring AOSP, custom ROMs, OpenBSD and the Linux kernel. Running CachyOS with Hyprland. Motto: Software, like language, belongs to everyone who uses it.">
-  <style>{BLOB_CSS} {REDUCED}</style>{aurora(t, W, H, 'T')}
+    <text xml:space="preserve" opacity="0" x="60" y="{y+34}" font-family="{MONO}" font-size="17"><tspan fill="{t["ink"]}" font-weight="700">Bipul</tspan><tspan fill="{t["faint"]}">  ·  </tspan><tspan fill="{t["sub"]}">teaches English by day, takes machines apart by night</tspan>{show(d)}</text>''')
+    d += 0.6
+
+    # 3 · the motto
+    y += 70
+    _, d = prompt(y, "cat ~/.motto", d)
+    body.append(f'''
+    <text opacity="0" x="60" y="{y+38}" font-family="{SERIF}" font-style="italic" font-size="24" fill="url(#inkT)">“Software, like language, belongs to everyone who uses it.”{show(d)}</text>''')
+    d += 0.6
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal running fastfetch: the Arch Linux logo next to bipul@ideapad, Arch Linux (CachyOS) with Hyprland and Quickshell, Ryzen 5 7520U, day job Assistant Professor of English, night job an OpenBSD Wi-Fi driver, zero trackers. whoami: Bipul, teaches English by day, takes machines apart by night. Motto: Software, like language, belongs to everyone who uses it.">
+  <style>{BLOB_CSS} {REDUCED}
+  @media (prefers-reduced-motion: reduce){{[opacity="0"]{{opacity:1}}}}</style>{aurora(t, W, H, 'T')}
   <defs>
     <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t['a']}" stop-opacity=".8"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="{t['b']}" stop-opacity=".6"/></linearGradient>
     <linearGradient id="bar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient>
     <linearGradient id="inkT" x1="0" x2="1"><stop offset="0" stop-color="{t['a']}"/><stop offset=".5" stop-color="{t['b']}"/><stop offset="1" stop-color="{t['c']}"/></linearGradient>
     <filter id="ds" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/></filter>
+    <filter id="lg" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <rect x="20" y="20" width="{W-40}" height="{H-40}" rx="20" fill="#060812" fill-opacity=".78" filter="url(#ds)"/>
+  <rect x="20" y="20" width="{W-40}" height="{H-40}" rx="20" fill="#060812" fill-opacity=".8" filter="url(#ds)"/>
   <rect x="20" y="20" width="{W-40}" height="{H-40}" rx="20" fill="none" stroke="url(#bd)" stroke-width="1.5"/>
   <path d="M20,40 a20,20 0 0 1 20,-20 h{W-80} a20,20 0 0 1 20,20 v34 h-{W-40} z" fill="url(#bar)"/>
   <circle cx="52" cy="47" r="7" fill="#ff5f57"/><circle cx="76" cy="47" r="7" fill="#febc2e"/><circle cx="100" cy="47" r="7" fill="#28c840"/>
-  <rect x="{W/2-92}" y="33" width="184" height="28" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".08"/>
-  <text x="{W/2}" y="52" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t['sub']}">bipul@india <tspan fill="{t['faint']}">—</tspan> zsh</text>
-  <text x="{W-48}" y="52" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t['faint']}">utf-8  ·  80×24</text>
+  <rect x="{W/2-100}" y="33" width="200" height="28" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="{W/2}" y="52" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t['sub']}">bipul@ideapad <tspan fill="{t['faint']}">—</tspan> zsh</text>
+  <text x="{W-48}" y="52" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t['faint']}">utf-8  ·  bipul.org</text>
   <line x1="20" y1="74" x2="{W-20}" y2="74" stroke="#ffffff" stroke-opacity=".07"/>{''.join(body)}
 </svg>
 """
@@ -408,11 +442,12 @@ def card(key, name, t):
 </svg>
 """
     (OUT / f"card-{key}-{name}.svg").write_text(svg)
-    # the illustration alone, transparent, for the 3D site's depth layers
+    # the illustration alone, transparent and STILL, for the website. Animations inside an <img>
+    # repaint every frame on the CPU; the site animates the whole image with CSS instead (GPU, free).
+    still = re.sub(r"<animate\w*\b[^>]*/>|<animate\w*\b[^>]*>.*?</animate\w*>", "", art, flags=re.S)
     (ART / f"{key}-{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{bw}" height="{bh}" viewBox="{bx} {by} {bw} {bh}" aria-hidden="true">'
-        f'<style>.float{{animation:float 6s ease-in-out infinite}} @keyframes float{{50%{{transform:translateY(-7px)}}}} {REDUCED}</style>'
-        f'<defs>{card_defs(key, t, uid)}</defs>{art}</svg>\n')
+        f'<defs>{card_defs(key, t, uid)}</defs>{still}</svg>\n')
 
 
 # ---------------------------------------------------------------- affiliation badge (institute emblem embedded)
